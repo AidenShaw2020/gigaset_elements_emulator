@@ -6,6 +6,7 @@ FROM ghcr.io/home-assistant/base:latest
 # na malych ARM zarizenich nic nekompiluje.
 RUN apk add --no-cache python3 py3-cryptography py3-paho-mqtt
 
+COPY LICENSE /usr/share/licenses/gigaset_gateway/
 COPY gigaset_gateway.py generate_certificate.py cre_manifest.json /opt/gigaset/
 COPY cre/ /opt/gigaset/cre/
 COPY run.sh /run.sh
